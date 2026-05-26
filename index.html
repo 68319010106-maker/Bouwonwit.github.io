@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | นายบวรวิทย์ ฤทธิ์สว่าง</title>
+
+    <!-- Google Font: Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (สำหรับไอคอน) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables - กำหนดค่าสีเพื่อให้แก้ไขง่าย */
+        :root {
+            --primary-color: #d90429;
+            --secondary-color: #ef233c;
+            --dark-color: #2b2d42;
+            --light-color: #edf2f4;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth; /* ทำให้เลื่อนหน้าจอแบบนุ่มนวล */
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--light-color);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ===== Header ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%); /* ทำมุมเฉียงด้านล่าง */
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            background: var(--dark-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 400;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: #ffd60a;
+            transform: translateY(-3px);
+        }
+
+        /* ===== Body Content ===== */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        section {
+            background: var(--white);
+            margin-bottom: 30px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            opacity: 0; /* สำหรับ JS Fade-in */
+            transform: translateY(20px);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+            font-size: 1.8rem;
+        }
+
+        /* Profile Section */
+        .profile {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .profile img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%; /* รูปวงกลม */
+            border: 8px solid var(--light-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-text h3 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: var(--light-color);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* Contact Section */
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+            width: 25px;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: var(--dark-color);
+            color: var(--white);
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 20px;
+            }
+            header h1 { font-size: 2.2rem; }
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1 id="typing-text"></h1>
+        <p>นักเรียนแผนกวิชาเทคโนโลยีสารสนเทศ</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#about">เกี่ยวกับฉัน</a></li>
+            <li><a href="#skills">ทักษะ</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Section: About -->
+        <section id="about">
+            <h2><i class="fas fa-user-circle"></i> เกี่ยวกับฉัน</h2>
+            <div class="profile">
+                <!-- สามารถเปลี่ยน URL รูปภาพของคุณได้ที่นี่ -->
+                <img src="11-removebg-preview.png" alt="รูปโปรไฟล์">
+                <div class="profile-text">
+                    <h3>นายบวรวิทย์ ฤทธิ์สว่าง (Tossaporn)</h3>
+                    <p>สวัสดีครับ! ผมสนใจในด้าน <strong>Front-End Development</strong> และมีความชอบด้าน <strong>Network Systems</strong> ผมชอบเรียนรู้เทคโนโลยีใหม่ๆ และพัฒนาเว็บไซต์ให้ใช้งานง่ายและสวยงาม</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Skills -->
+        <section id="skills">
+            <h2><i class="fas fa-code"></i> ทักษะความสามารถ</h2>
+            <div class="skills-grid">
+                <div class="skill-item">HTML / CSS</div>
+                <div class="skill-item">JavaScript</div>
+                <div class="skill-item">Responsive Web</div>
+                <div class="skill-item">MikroTik</div>
+                <div class="skill-item">Windows Server</div>
+                <div class="skill-item">Linux (Ubuntu)</div>
+                <div class="skill-item">Network Design</div>
+            </div>
+        </section>
+
+        <!-- Section: Contact -->
+        <section id="contact">
+            <h2><i class="fas fa-envelope"></i> ช่องทางติดต่อ</h2>
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> <strong>Email:</strong> 68319010106@swdtcmail.com</p>
+                <p><i class="fab fa-facebook"></i> <strong>Facebook:</strong> Bouwonwit Aum</p>
+                <p><i class="fas fa-phone"></i> <strong>โทรศัพท์:</strong> 093-xxx-xxxx</p>
+                <p><i class="fas fa-map-marker-alt"></i> <strong>ที่อยู่:</strong> อยู่ไหนก็ได้ครับแต่อย่าไปอยู่ใกล้คนหลายใจ</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 เว็บไซต์แนะนำตัวเอง | พัฒนาโดย นายบวรวิทย์ ฤทธิ์สว่าง</p>
+    </footer>
+
+    <!-- Button Back to Top -->
+    <button id="backToTop" title="กลับไปด้านบน"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. ระบบ Scroll Reveal (เลื่อนแล้วเนื้อหาค่อยๆ ปรากฏ)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 2. เอฟเฟกต์พิมพ์ตัวอักษร (Typing Effect) ที่ Header
+        const text = "ยินดีต้อนรับสู่เว็บไซต์ของผม";
+        let index = 0;
+        function typeEffect() {
+            if (index < text.length) {
+                document.getElementById("typing-text").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeEffect, 100);
+            }
+        }
+        window.onload = typeEffect;
+
+        // 3. ปุ่ม Back to Top
+        const backToTopBtn = document.getElementById("backToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = "block";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        };
+
+        backToTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
